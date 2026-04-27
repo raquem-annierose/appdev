@@ -2,14 +2,26 @@ package com.pup.taguig.app.model;
 
 import java.time.LocalDateTime;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
 public class Activity {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
+    @Column(nullable=false, length=200)
     private String name;
     
+    @Column(nullable=true)
     private String description;
     
+    @Column(nullable=false)
     private LocalDateTime createdAt;
 
     public Activity() {}
